@@ -1,5 +1,3 @@
-# Configuration
-
 Rehike has a `config.json` file located in the root directory of it, next to `index.php` and such. This document will detail what each configuration key in it does.
 
 ## What the `config.json` file looks like
