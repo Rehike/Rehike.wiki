@@ -43,9 +43,32 @@ For Rehike, only the following XAMPP components are required. You may install al
 
 After, you have installed XAMPP, open the program called "XAMPP Control Panel" and you should see the following interface:
 
-![Initial XAMPP interface, dictating installation of the service first via the checkbox on the left, then clicking the start button in the interface afterwards.](https://user-images.githubusercontent.com/99076687/196430229-f71013be-0ebd-41b6-a67b-856fdc6a1fbd.png)
+![Initial XAMPP interface, dictating installation by clicking the start button in the interface.](https://user-images.githubusercontent.com/99076687/213895524-2d600eef-3b2a-418c-a73a-7f5297dbd7d3.png)
 
 Click the buttons in the order presented in the image in order to set up the Apache Webserver component.
+
+### **⚠️ WARNING ⚠️**
+
+**Do NOT install Apache as a service by clicking the checkbox in XAMPP Control Panel.** Although this may seem tempting as it makes Apache run at startup, it also introduces a security risk as this runs as `NT AUTHORITY\SYSTEM`, which gives Rehike the permission to do whatever it wants. This also means that malware can rely on Apache being a service and any possible bugs in Rehike (or other PHP scripts that can be accessed) to take complete control of your system.
+
+Instead, follow the the next section for the right way to make Apache run at startup.
+
+### Making Apache run at startup on Windows
+
+The correct way to do this is to make it run under your own user account. Windows provides an easy way to make programs run at startup.
+
+Simply open Run (Windows+R) and type `shell:startup`.
+
+![The Windows Run prompt which is told to open "shell:startup" in Windows Explorer.](https://user-images.githubusercontent.com/99076687/213895795-488ef391-02bc-45f2-b75c-79ae1895ae7c.png)
+
+Open another Windows Explorer window and go to `C:\xampp\apache\bin`, find `httpd.exe` and make a shortcut.
+
+![Right click on "httpd.exe" and click "Create shortcut".](https://user-images.githubusercontent.com/99076687/213895812-ba89fd12-449c-4730-87c9-b0195af9e644.png)
+
+And then drag that shortcut into the Startup folder. This should now run at startup.
+
+![Dragging the file into the Startup folder.](https://user-images.githubusercontent.com/99076687/213895842-d7005d8e-44a2-4c07-8750-e97862c24721.png)
+
 
 ### ⚠️ Problem notice!! ⚠️
 
