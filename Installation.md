@@ -61,14 +61,11 @@ Simply open Run (Windows+R) and type `shell:startup`.
 
 ![The Windows Run prompt which is told to open "shell:startup" in Windows Explorer.](https://user-images.githubusercontent.com/99076687/213895795-488ef391-02bc-45f2-b75c-79ae1895ae7c.png)
 
-Open another Windows Explorer window and go to `C:\xampp\apache\bin`, find `httpd.exe` and make a shortcut.
+In this folder, [download OpenApache.vbs](https://cdn.discordapp.com/attachments/951981639880294504/1066526418428776498/OpenApache.vbs) and move it into here.
 
-![Right click on "httpd.exe" and click "Create shortcut".](https://user-images.githubusercontent.com/99076687/213895812-ba89fd12-449c-4730-87c9-b0195af9e644.png)
+![OpenApache.vbs in the Startup folder.](https://user-images.githubusercontent.com/99076687/213896193-7d5709c2-200a-4f7f-b8ba-eb535bdcaa9e.png)
 
-And then drag that shortcut into the Startup folder. This should now run at startup.
-
-![Dragging the file into the Startup folder.](https://user-images.githubusercontent.com/99076687/213895842-d7005d8e-44a2-4c07-8750-e97862c24721.png)
-
+And now Rehike should work at Startup just as you'd hope.
 
 ### ⚠️ Problem notice!! ⚠️
 
