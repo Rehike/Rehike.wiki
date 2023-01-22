@@ -65,7 +65,7 @@ In this folder, [download OpenApache.vbs](https://cdn.discordapp.com/attachments
 
 ![OpenApache.vbs in the Startup folder.](https://user-images.githubusercontent.com/99076687/213896193-7d5709c2-200a-4f7f-b8ba-eb535bdcaa9e.png)
 
-And now Rehike should work at Startup just as you'd hope.
+And now Rehike should work at startup just as you'd hope.
 
 ### ⚠️ Problem notice!! ⚠️
 
