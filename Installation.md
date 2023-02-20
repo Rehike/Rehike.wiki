@@ -89,8 +89,7 @@ The most infamous culprits are:
 Within the XAMPP installation (default: `C:\xampp`), there should be a folder inside called `htdocs`. This contains all the PHP code to be executed when you request the server.
 
 For a simple installation, you can simply replace the contents of this folder with the contents of a Rehike download.
-
-***This is highly discouraged. ***
+***This is highly discouraged. Use Git if possible.***
 
 To install with the Git CLI:
 
