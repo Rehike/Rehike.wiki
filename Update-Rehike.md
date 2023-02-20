@@ -9,4 +9,4 @@ cd <REHIKE_DIR_NAME>
 ```
 where <REHIKE_DIR_NAME> is replaced with the directory that Rehike is installed in.[^1]
 
-
+[^1]: test
