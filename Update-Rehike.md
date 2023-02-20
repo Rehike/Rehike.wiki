@@ -8,3 +8,5 @@ You need to update Rehike to keep up to date with API changes, new features, and
 cd <REHIKE_DIR_NAME>
 ```
 where <REHIKE_DIR_NAME> is replaced with the directory that Rehike is installed in.[^1]
+
+
