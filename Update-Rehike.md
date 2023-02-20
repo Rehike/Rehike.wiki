@@ -20,6 +20,8 @@ You need to update Rehike to keep up to date with API changes, new features, and
 
 ## If you downloaded Rehike directly from GitHub
 
+***(NOTE: This method of installing Rehike is highly discouraged. Use Git if you can.)***
+
 1. Navigate to main page of the repository at https://github.com/Rehike/Rehike.
 
 2. On the top right of the middle section, click the green button that says "Code"
