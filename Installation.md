@@ -90,6 +90,8 @@ Within the XAMPP installation (default: `C:\xampp`), there should be a folder in
 
 For a simple installation, you can simply replace the contents of this folder with the contents of a Rehike download.
 
+***This is highly discouraged. ***
+
 To install with the Git CLI:
 
 ```
