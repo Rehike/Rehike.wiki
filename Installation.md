@@ -19,13 +19,9 @@ Although Rehike has tried hard to maintain minimal dependencies, this may change
     - **For the layman, [XAMPP](https://www.apachefriends.org/index.html) is the preferred easy solution for Windows environments.**
         - [*Jump to the installation instructions*](#installing-xampp)
     - If you're using Linux, the default PHP distribution in your package manager may not come with all of the required extensions. Currently, we are aware that the [DOMDocument extension](https://www.php.net/manual/en/dom.setup.php) is not installed by default.
-- A proxy to override YouTube's website
-    - There is no one way to do this, but we have our personal recommendations for this.
-    - For Windows users, we recommend using [**Fiddler Classic**](https://www.telerik.com/fiddler/fiddler-classic). The GUI may be a little scary, but it's by far the most user-friendly solution beyond all of that.
-        - [*Jump to the installation instructions*](#installing-fiddler)
-        - <sub>Just fill out random information like `a@a.com` when filling out that installation page on their website. It's annoying, but this is good software regardless. (Be glad it's not JDK, it's better than Oracle.)</sub>
-    - For Linux/macOS users, we recommend using **mitmproxy**.
-        - [*Jump to the installation instructions*](#installing-mitmproxy)
+- A method to proxy Rehike to `www.youtube.com`.
+    - The recommended method is to use the operating system's hosts file. This does not have external prerequisites other the the certificate files, and is detailed under here.
+    - [If you have difficulties with that, some alternative methods are detailed here](#alternate-proxy-methods)
 
 Other recommended software that aren't required to run Rehike:
 
@@ -117,13 +113,141 @@ git merge <other branch name>
 
 Once you've gotten to this point, you can test out if Rehike works by visiting `127.0.0.1` in your web browser. If you get a YouTube page, then Rehike is working.
 
-## Installing Fiddler
+# Proxying Rehike via Hosts File
+
+You will need to download these self-signed certificates. These are used to sign the traffic Rehike produces so that your browser recognises it as regular YouTube traffic.
+
+  - [Apache certificates](https://cdn.discordapp.com/attachments/1044381225114144780/1050932441264693278/apache_conf_ssl.zip)
+  - [Browser certificate](https://cdn.discordapp.com/attachments/1044381225114144780/1050932441549918300/rehike_master_cert.pem)
+
+## Apache certificates
+
+This download contains a zipped folder with three subdirectories. You can extract them anywhere, but it's good to put them with your Apache install. The recommended destinations are:
+
+  - `C:\xampp\apache\conf` (Windows); replace the existing files.
+  - `/opt/lampp/etc` (Linux); replace the existing files.
+  - `/Applications/XAMPP/xamppfiles/etc` (macOS with XAMPP); replace the existing files.
+
+But any destination will work as long as Apache can read them.
+
+## Browser certificate
+
+[See "Importing the certificate into your browser" for more details.](#importing-the-certificate-into-your-browser)
+
+Browsers generally respond instantly to certificate installations, however you may have to restart your browser after doing this.
+
+On Windows, it's also recommended to install the certificate as an OS-wide one. To do this, open `certmgr.msc`, right click on "Trusted Root Certification Authorities", go to "All Tasks", and click "Import". In the selection prompt, you may need to click all files to use the PEM file.
+
+## Setting up the Rehike server
+
+Go to the following file:
+ - `C:\xampp\apache\conf\extra\httpd-vhosts.conf` (Windows)
+ - `/opt/lampp/etc/extra/httpd-vhosts.conf` (Linux)
+ - `/Applications/XAMPP/xamppfiles/etc/extra/httpd-vhosts.conf` (macOS with XAMPP)
+
+...and add the following definition to the end of it:
+```xml
+<VirtualHost 127.0.0.1:443>
+   ServerName www.youtube.com
+   DocumentRoot "C:/xampp/htdocs"
+   SSLEngine on
+   SSLCertificateFile "conf/ssl.crt/server.crt"
+   SSLCertificateKeyFile "conf/ssl.key/server.key"
+   <Directory "C:/xampp/htdocs">
+      AllowOverride All
+      Require all granted
+   </Directory>
+</VirtualHost>
+```
+Obviously, repoint file paths as needed. Linux users will probably have `/opt/lampp/htdocs` as their document root instead.
+
+**After editing your hosts file, you must restart Apache for the changes to take place**. Open XAMPP Control Panel and click the stop button for Apache, and then click start after it shuts down.
+
+## Setting up the native redirection
+
+The final step is getting the operating system to redirect Rehike on its own.
+
+Go to the following file:
+
+  - `C:\Windows\System32\drivers\etc\hosts` (you must open notepad as administrator)
+  - `/etc/hosts` (`sudo nano`, etc.)
+
+This file is responsible for manually defining DNS resolutions, but you don't really need to know the technicalities. Just add the following line:
+```
+127.0.0.1 www.youtube.com
+```
+After doing so, you may have to clear DNS cache or restart your computer (this is the case on Windows versions prior to 7 and probably some Linux versions). 
+
+## Success?
+
+Following these steps, you should successfully load Rehike without the use of any proxy/middleware.
+
+Right now, you're kinda stuck with Rehike until you comment out the line in the hosts file again. You can bypass Rehike for a single tab by appending the URL parameter `?enable_polymer=1` to it.
+
+## Known limitations
+
+Although it's advised to host Rehike on ports 80 and 443, some programs (particularly on Windows) hijack these ports for their own bullshit and will prevent Apache from starting. However, using a proxy allows you to change the Apache ports and forward YouTube to a non-standard port. This will not work with this approach using hosts file, since it just manages name to IP address resolution.
+
+The simple solution is to stop using Skype, since it has no excuse to hijack :80 and :443 anyway.
+
+## Problems?
+
+I tried to write these instructions in the friendliest manner that came to me, however you can't always be perfect.
+
+Recheck your steps - you probably forgot something. Here are some examples of issues:
+
+### I get nothing - page completely fails to load
+
+The most likely cause of YouTube not responding at all, as if the website doesn't exist, is Apache not running. Try starting Apache and trying again.
+
+### YouTube loads for me, but I don't get Rehike
+
+This may be an alternate symptom of any of the mistakes you could make. Verify that Apache is running, that SSL is set up properly, that the definition is in hosts file, that the OS isn't caching DNS resolves, and that the browser isn't loading from cache (Ctrl+F5).
+
+To refresh your DNS cache, run the following command:
+
+  - `ipconfig /flushdns` (Windows)
+  - `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` (macOS)
+  - Linux instructions are case-specific; look up instructions for your distribution and configuration.
+
+### I get a certificate error in my browser
+
+This is caused by an improper SSL configuration. Verify that the browser has the Rehike master certificate installed in your browser as an authority (it should be called "www.youtube.com" and be issued by "Taniko Yamamoto"), and that Apache is configured to use the corresponding SSL certificates.
+
+### This breaks yt-dlp
+
+Pass the `--no-check-certificates` argument. This is because yt-dlp has its own certificate validation process that ignores the OS-wide one.
+
+# Importing the certificate into your browser
+
+This is a general guide on how to install an SSL certificate into your browser. For this section, both screenshots from Chrome and Firefox will be demonstrated, although this should generally work for other browsers too.
+
+On Firefox, the certificate manager can be opened by a button near the bottom of the "Privacy & Security" tab at `about:preferences#privacy`.
+
+![At the bottom of the "Privacy & Security" tab, under the "Certificates" section, click the "View Certificates" button.](https://user-images.githubusercontent.com/99076687/196430198-01c9be38-33c8-4f2b-be51-dc2bfeef12ba.png)
+
+On Chrome, it appears behind two pages. First, go to the "Privacy and security" tab and find the "Security" link. Then scroll to the bottom of that and click "Manage certificates".
+
+![On the "Privacy and Security" tab, near the bottom, click the "Security" link to be taken to the next page.](https://user-images.githubusercontent.com/99076687/196430088-38547f2b-6ea4-42b4-82f8-e9df0d27eb17.png)
+
+![Then open the "Manage certificates" popup using the button at the bottom of that page.](https://user-images.githubusercontent.com/99076687/196430098-7d9081cf-3761-4655-b643-db517a5c1c23.png)
+
+After that, you want to go to the "authorities" tab and import the SSL certificate file into there. **If it asks you what you're using it for, tick all boxes and continue.**
+
+![Firefox's certificate manager. On the "Authorities" tab, you want to import it here.](https://user-images.githubusercontent.com/99076687/196430193-8ea17cd0-9696-4158-832d-ffdb3896d401.png)
+![Chrome's certificate manager. On the "Trusted Root Certification Authorities" tab, you want to import it here.](https://user-images.githubusercontent.com/99076687/196430067-f574a79b-d282-42df-984b-5069b8beb4ad.png)
+
+# Alternate proxy methods
+
+Some users may have trouble with our recommended technique of using the hostsfile, so here are alternative methods of installation.
 
 Using Rehike on `127.0.0.1` is less than ideal. Video playback won't even work out without a browser extension to disable CORS!
 
 So the fix is to just get it onto `www.youtube.com`. This will let you play videos normally and do other cool things like log in.
 
-Fiddler is a proxy program that allows you to do just this.
+## Using Fiddler (Windows only)
+
+Fiddler is a proxy program that allows you to do just this. Unfortunately, it is .NET-based and therefore only works on Windows. Still, it is a good alternative method, and one that we used early on in development of Rehike.
 
 ### [Download Fiddler](https://www.telerik.com/fiddler/fiddler-classic)
 
@@ -213,9 +337,9 @@ static function OnBeforeResponse(oSession: Session) {
 
 And finally, if you don't want the Fiddler icon to appear in your taskbar at all times, you don't have to have it there! Just press `CTRL + M` while Fiddler is focused and it will minimise to the system tray.
 
-## Installing mitmproxy
+## Using mitmproxy (Windows, Linux, and macOS)
 
-If you're using Linux or macOS, mitmproxy is the recommended solution. It is based on Python, so you may need to additionally install that as a prerequisite.
+If you're using Linux or macOS, mitmproxy is the recommended alternative solution. It is based on Python, so you may need to additionally install that as a prerequisite.
 
 ### [Installation instructions on their website](https://docs.mitmproxy.org/stable/overview-installation/)
 
@@ -242,22 +366,3 @@ At least from our testing on Windows, mitmproxy is known to cause issues with so
 ```
 mitmproxy -s <your redirecter script>.py --no-http2 --tcp \!\(www.youtube.com\)
 ```
-
-# SSL certificate installation
-
-This is a general guide on how to install an SSL certificate into your browser. For this section, both screenshots from Chrome and Firefox will be demonstrated, although this should generally work for other browsers too.
-
-On Firefox, the certificate manager can be opened by a button near the bottom of the "Privacy & Security" tab at `about:preferences#privacy`.
-
-![At the bottom of the "Privacy & Security" tab, under the "Certificates" section, click the "View Certificates" button.](https://user-images.githubusercontent.com/99076687/196430198-01c9be38-33c8-4f2b-be51-dc2bfeef12ba.png)
-
-On Chrome, it appears behind two pages. First, go to the "Privacy and security" tab and find the "Security" link. Then scroll to the bottom of that and click "Manage certificates".
-
-![On the "Privacy and Security" tab, near the bottom, click the "Security" link to be taken to the next page.](https://user-images.githubusercontent.com/99076687/196430088-38547f2b-6ea4-42b4-82f8-e9df0d27eb17.png)
-
-![Then open the "Manage certificates" popup using the button at the bottom of that page.](https://user-images.githubusercontent.com/99076687/196430098-7d9081cf-3761-4655-b643-db517a5c1c23.png)
-
-After that, you want to go to the "authorities" tab and import the SSL certificate file into there. **If it asks you what you're using it for, tick all boxes and continue.**
-
-![Firefox's certificate manager. On the "Authorities" tab, you want to import it here.](https://user-images.githubusercontent.com/99076687/196430193-8ea17cd0-9696-4158-832d-ffdb3896d401.png)
-![Chrome's certificate manager. On the "Trusted Root Certification Authorities" tab, you want to import it here.](https://user-images.githubusercontent.com/99076687/196430067-f574a79b-d282-42df-984b-5069b8beb4ad.png)
