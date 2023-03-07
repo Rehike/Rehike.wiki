@@ -12,7 +12,7 @@ Although Rehike has tried hard to maintain minimal dependencies, this may change
 
 **The current prerequisites in order to install Rehike are:**
 
-- Windows 7 or later, or equivalences for other operating systems.
+- Windows 7 (64-bit) or later, or equivalences for other operating systems.
     - As nice as it would be to support a 21 year old operating system, unfortunately the PHP runtime itself has imposed this limit upon us.
         - That being said, you can use Rehike on older operating systems by hosting the server on a newer operating system, either on another computer or within a virtual machine.
 - PHP 8.0 or greater
