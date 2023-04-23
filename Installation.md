@@ -130,14 +130,6 @@ This download contains a zipped folder with three subdirectories. You can extrac
 
 But any destination will work as long as Apache can read them.
 
-## Browser certificate
-
-[See "Importing the certificate into your browser" for more details.](#importing-the-certificate-into-your-browser)
-
-Browsers generally respond instantly to certificate installations, however you may have to restart your browser after doing this.
-
-On Windows, it's also recommended to install the certificate as an OS-wide one. To do this, open `certmgr.msc`, right click on "Trusted Root Certification Authorities", go to "All Tasks", and click "Import". In the selection prompt, you may need to click all files to use the PEM file.
-
 ## Setting up the Rehike server
 
 Go to the following file:
@@ -214,13 +206,34 @@ To refresh your DNS cache, run the following command:
 
 This is caused by an improper SSL configuration. Verify that the browser has the Rehike master certificate installed in your browser as an authority (it should be called "www.youtube.com" and be issued by "Taniko Yamamoto"), and that Apache is configured to use the corresponding SSL certificates.
 
-### This breaks yt-dlp
+### yt-dlp won't download anything from YouTube
 
 Pass the `--no-check-certificates` argument. This is because yt-dlp has its own certificate validation process that ignores the OS-wide one.
 
-# Importing the certificate into your browser
+# Importing the certificate
 
-This is a general guide on how to install an SSL certificate into your browser. For this section, both screenshots from Chrome and Firefox will be demonstrated, although this should generally work for other browsers too.
+## Into your system
+
+While importing the Rehike certificate into your browser should work fine mostly, certain other applications which use Electron or similar frameworks and embed YouTube content (Discord, Steam, etc.) will not pick up this certificate. For this reason, we recommend installing the certificate system-wide (or in the case of Windows, for your current user).
+
+### Windows
+
+Run `certmgr.msc`, and open the context menu of `Trusted Root Certification Authorities`. Hover over `All Tasks`, and select `Import...`.
+
+![Import...](https://user-images.githubusercontent.com/44238627/233820171-ecf03189-7ab2-4795-a637-b07acc84d0ae.png)
+
+Click `Next` once, and then click `Browse...` to the right of the `File name` text box. Change the file type filter on the bottom right to `All Files (*.*)`. This is because while Windows supports `.pem` certificates, it is missing from this dialog box for an unknown reason. Locate `rehike_master_cert.pem` and choose it.
+
+If you haven't downloaded this file, download it from the `Browser certificate` link [here](#proxying-rehike-via-hosts-file).
+
+![All Files (*.*)](https://user-images.githubusercontent.com/44238627/233820281-02f1f810-c0ec-4f0b-a0dd-3742fd2576e9.png)
+
+Now, click through the rest of the wizard, and accept any warnings that pop up along the way. If you get a message box that says "The import was successful.", you've successfully installed the certificate.
+![The import was successful.](https://user-images.githubusercontent.com/44238627/233820350-2d04d828-7f03-489c-86a0-958fca491a0c.png)
+
+## Into your browser
+
+Sometimes, a system-wide certificate install won't apply to your browser (especially in the case of older Firefox). This is a general guide on how to install an SSL certificate into your browser. For this section, both screenshots from Chrome and Firefox will be demonstrated, although this should generally work for other browsers too.
 
 On Firefox, the certificate manager can be opened by a button near the bottom of the "Privacy & Security" tab at `about:preferences#privacy`.
 
