@@ -95,6 +95,12 @@ rmdir htdocs
 git clone https://github.com/Rehike/Rehike htdocs
 ```
 
+Now you should be able to go to `localhost` and see Rehike.
+
+### macOS/Linux file permission error
+
+If you get any error relating to files, run `chmod -R 777 <dir>` where `<dir>` is your XAMPP htdocs directory. This is `/Applications/XAMPP/xamppfiles/htdocs` and `/opt/lampp/htdocs` on macOS and Linux by default, respectively.
+
 ### Branches!
 
 As Rehike is in active development, certain features are only being worked on in a single dedicated branch, which will then be merged with the main one once the feature is determined to be complete enough.
