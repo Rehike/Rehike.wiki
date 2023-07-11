@@ -78,7 +78,7 @@ The most infamous culprits are:
     - If you are using **VMware Workstation 16.0** *specifically*, you will not be able to change the port. They readded the option in 16.1, although I'm not sure the update policy or if you would need to relicense it.
     - Otherwise, the port can be trivially changed in the VMware options by going to `Edit -> Preferences -> Shared VMs`, where you need to change the port to something other than 443.
 
-[The other way to fix this is changing the Apache ports to something other than 80 and 443.](https://stackoverflow.com/a/21914920) If you do this, you will be unable to forward Rehike via hostsfile (a feature that will be supported in the future), and you will have to manually specify the port in the URL.
+[The other way to fix this is changing the Apache ports to something other than 80 and 443.](https://stackoverflow.com/a/21914920) If you do this, you will be unable to forward Rehike via hostsfile, and you will have to manually specify the port in the URL.
 
 ## Setting up Rehike
 
