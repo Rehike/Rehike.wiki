@@ -235,6 +235,7 @@ If you haven't downloaded this file, download it from the `Browser certificate` 
 ![All Files (*.*)](https://user-images.githubusercontent.com/44238627/233820281-02f1f810-c0ec-4f0b-a0dd-3742fd2576e9.png)
 
 Now, click through the rest of the wizard, and accept any warnings that pop up along the way. If you get a message box that says "The import was successful.", you've successfully installed the certificate.
+
 ![The import was successful.](https://user-images.githubusercontent.com/44238627/233820350-2d04d828-7f03-489c-86a0-958fca491a0c.png)
 
 ## Into your browser
