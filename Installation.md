@@ -15,6 +15,7 @@ Although Rehike has tried hard to maintain minimal dependencies, this may change
 - Windows 7 (64-bit) or later, or equivalences for other operating systems.
     - As nice as it would be to support a 21 year old operating system, unfortunately the PHP runtime itself has imposed this limit upon us.
         - That being said, you can use Rehike on older operating systems by hosting the server on a newer operating system, either on another computer or within a virtual machine.
+    - Windows Vista with the [Extended Kernel](https://ximonite.com/win32/) may work too.
 - PHP 8.0 or greater
     - **For the layman, [XAMPP](https://www.apachefriends.org/index.html) is the preferred easy solution for Windows environments.**
         - [*Jump to the installation instructions*](#installing-xampp)
