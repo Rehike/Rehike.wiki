@@ -8,6 +8,24 @@ Manual installation entails installing of the prerequisites in order to set up y
 
 Although Rehike has tried hard to maintain minimal dependencies, this may change in the future as the scope of the project broadens. For example, we may introduce additional technologies in order to compile certain source code.
 
+Although Rehike may look intimidating to install, it actually just requires a few programs and some lightweight editing. Most of the work could be automated, but we have been too lazy to develop the tooling for an automatic installation :P
+
+In addition to the current development resources, here are some community resources for speakers of other languages or those who would prefer to watch a video tutorial:
+
+## Alternative tutorials
+
+- [macOS-focused installation instructions](https://gist.github.com/carsuki/cc2f460529143f01f18beec6d908d6c8) by carsuki.
+
+## Text tutorials in other languages
+
+- \[Japanese/日本語\] [YouTubeを昔のUIにしよう！](https://aoi-tomoe.hateblo.jp/entry/2023/08/30/184207) by Aoi_Tomoe
+
+## Video tutorials
+
+- \[Russian/русский\] [КАК ВЕРНУТЬ СТАРЫЙ ДИЗАЙН YOUTUBE #2](https://www.youtube.com/watch?v=1c36yc2HrQ4) by Leyti
+- \[Croatian/Hrvatski\] [Kako dobiti nazad stari 2013 YouTube layout-ReHike](https://www.youtube.com/watch?v=0JTvQy70zFg) by Foxy
+- \[Portuguese/Português\] [Como restaurar o layout antigo do YouTube](https://www.youtube.com/watch?v=CLik0H0qWj8) by lucas8913
+
 ## Prerequisites
 
 **The current prerequisites in order to install Rehike are:**
@@ -16,6 +34,7 @@ Although Rehike has tried hard to maintain minimal dependencies, this may change
     - As nice as it would be to support a 21 year old operating system, unfortunately the PHP runtime itself has imposed this limit upon us.
         - That being said, you can use Rehike on older operating systems by hosting the server on a newer operating system, either on another computer or within a virtual machine.
     - Windows Vista with the [Extended Kernel](https://ximonite.com/win32/) will work too.
+    - For macOS, Mac OS X 10.7 or greater is required.
 - PHP 8.0 or greater
     - **For the layman, [XAMPP](https://www.apachefriends.org/index.html) is the preferred easy solution for Windows environments.**
         - [*Jump to the installation instructions*](#installing-xampp)
@@ -30,7 +49,7 @@ Other recommended software that aren't required to run Rehike:
 
 ## Installing XAMPP
 
-The first application you will want to install is XAMPP. This is an Apache Webserver distribution (along with a few other components), which will run the Rehike server.
+The first application you will want to install is XAMPP. This is an Apache Webserver distribution (along with a few other components), which will run the Rehike server. Rehike is currently not tested with other webservers.
 
 ### [Download XAMPP](https://www.apachefriends.org/index.html)
 
@@ -58,13 +77,13 @@ Simply open Run (Windows+R) and type `shell:startup`.
 
 ![The Windows Run prompt which is told to open "shell:startup" in Windows Explorer.](https://user-images.githubusercontent.com/99076687/213895795-488ef391-02bc-45f2-b75c-79ae1895ae7c.png)
 
-In this folder, [download OpenApache.vbs](https://cdn.discordapp.com/attachments/951981639880294504/1066526418428776498/OpenApache.vbs) and move it into here.
+In this folder, [download OpenApache.vbs](https://github.com/Rehike/branding/raw/main/resources/OpenApache.vbs) and move it into here.
 
 ![OpenApache.vbs in the Startup folder.](https://user-images.githubusercontent.com/99076687/213896193-7d5709c2-200a-4f7f-b8ba-eb535bdcaa9e.png)
 
 And now Rehike should work at startup just as you'd hope.
 
-### ⚠️ Problem notice!! ⚠️
+### ⚠️ Problem notice!! ⚠️ - Apache not starting
 
 You may encounter issues with the Apache server not starting.
 
@@ -98,7 +117,9 @@ git clone https://github.com/Rehike/Rehike htdocs
 
 Now you should be able to go to `localhost` and see Rehike.
 
-### macOS/Linux file permission error
+### ⚠️ Problem notice!! ⚠️ - macOS/Linux FS errors
+
+**On macOS and Linux, Rehike may crash at startup, and you will see the Rehike Fatal Error screen.** This is because Rehike cannot write the configuration or cache files into its install directory.
 
 If you get any error relating to files, run `chmod -R 777 <dir>` where `<dir>` is your XAMPP htdocs directory. This is `/Applications/XAMPP/xamppfiles/htdocs` and `/opt/lampp/htdocs` on macOS and Linux by default, respectively.
 
@@ -122,10 +143,12 @@ Once you've gotten to this point, you can test out if Rehike works by visiting `
 
 # Proxying Rehike via Hosts File
 
+The hosts file is the recommended way to proxy Rehike, and alternative methods should be avoided if possible. In particular, proxy servers like Fiddler and mitmproxy will cause problems unrelated to YouTube browsing across your entire computer for as long as you are connected to the proxy server.
+
 You will need to download these self-signed certificates. These are used to sign the traffic Rehike produces so that your browser recognises it as regular YouTube traffic.
 
-  - [Apache certificates](https://cdn.discordapp.com/attachments/1044381225114144780/1050932441264693278/apache_conf_ssl.zip)
-  - [Browser certificate](https://cdn.discordapp.com/attachments/1044381225114144780/1050932441549918300/rehike_master_cert.pem)
+  - [Apache certificates](https://github.com/Rehike/branding/raw/main/resources/apache_conf_ssl.zip)
+  - [Browser certificate](https://github.com/Rehike/branding/raw/main/resources/rehike_master_cert.pem)
 
 ## Apache certificates
 
@@ -177,53 +200,13 @@ This file is responsible for manually defining DNS resolutions, but you don't re
 ```
 After doing so, you may have to clear DNS cache or restart your computer (this is the case on Windows versions prior to 7 and probably some Linux versions). 
 
-## Success?
+## Importing the certificate
 
-Following these steps, you should successfully load Rehike without the use of any proxy/middleware.
-
-Right now, you're kinda stuck with Rehike until you comment out the line in the hosts file again. You can bypass Rehike for a single tab by appending the URL parameter `?enable_polymer=1` to it.
-
-## Known limitations
-
-Although it's advised to host Rehike on ports 80 and 443, some programs (particularly on Windows) hijack these ports for their own bullshit and will prevent Apache from starting. However, using a proxy allows you to change the Apache ports and forward YouTube to a non-standard port. This will not work with this approach using hosts file, since it just manages name to IP address resolution.
-
-The simple solution is to stop using Skype, since it has no excuse to hijack :80 and :443 anyway.
-
-## Problems?
-
-I tried to write these instructions in the friendliest manner that came to me, however you can't always be perfect.
-
-Recheck your steps - you probably forgot something. Here are some examples of issues:
-
-### I get nothing - page completely fails to load
-
-The most likely cause of YouTube not responding at all, as if the website doesn't exist, is Apache not running. Try starting Apache and trying again.
-
-### YouTube loads for me, but I don't get Rehike
-
-This may be an alternate symptom of any of the mistakes you could make. Verify that Apache is running, that SSL is set up properly, that the definition is in hosts file, that the OS isn't caching DNS resolves, and that the browser isn't loading from cache (Ctrl+F5).
-
-To refresh your DNS cache, run the following command:
-
-  - `ipconfig /flushdns` (Windows)
-  - `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` (macOS)
-  - Linux instructions are case-specific; look up instructions for your distribution and configuration.
-
-### I get a certificate error in my browser
-
-This is caused by an improper SSL configuration. Verify that the browser has the Rehike master certificate installed in your browser as an authority (it should be called "www.youtube.com" and be issued by "Taniko Yamamoto"), and that Apache is configured to use the corresponding SSL certificates.
-
-### yt-dlp won't download anything from YouTube
-
-Pass the `--no-check-certificates` argument. This is because yt-dlp has its own certificate validation process that ignores the OS-wide one.
-
-# Importing the certificate
-
-## Into your system
+### Into your system
 
 While importing the Rehike certificate into your browser should work fine mostly, certain other applications which use Electron or similar frameworks and embed YouTube content (Discord, Steam, etc.) will not pick up this certificate. For this reason, we recommend installing the certificate system-wide (or in the case of Windows, for your current user).
 
-### Windows
+#### Windows
 
 Run `certmgr.msc`, and open the context menu of `Trusted Root Certification Authorities`. Hover over `All Tasks`, and select `Import...`.
 
@@ -239,7 +222,7 @@ Now, click through the rest of the wizard, and accept any warnings that pop up a
 
 ![The import was successful.](https://user-images.githubusercontent.com/44238627/233820350-2d04d828-7f03-489c-86a0-958fca491a0c.png)
 
-## Into your browser
+### Into your browser
 
 Sometimes, a system-wide certificate install won't apply to your browser (especially in the case of older Firefox). This is a general guide on how to install an SSL certificate into your browser. For this section, both screenshots from Chrome and Firefox will be demonstrated, although this should generally work for other browsers too.
 
@@ -258,132 +241,82 @@ After that, you want to go to the "authorities" tab and import the SSL certifica
 ![Firefox's certificate manager. On the "Authorities" tab, you want to import it here.](https://user-images.githubusercontent.com/99076687/196430193-8ea17cd0-9696-4158-832d-ffdb3896d401.png)
 ![Chrome's certificate manager. On the "Trusted Root Certification Authorities" tab, you want to import it here.](https://user-images.githubusercontent.com/99076687/196430067-f574a79b-d282-42df-984b-5069b8beb4ad.png)
 
+## Success?
+
+**Following these steps, you should successfully load Rehike without the use of any proxy/middleware.**
+
+If you wish to disable Rehike for a period of time, a convenient way is to go to [/rehike/config](https://www.youtube.com/rehike/config) and click the button to disable Rehike. Alternatively, you can use the URL parameter: `?enable_polymer=1`.
+
+## Known limitations
+
+Although it's advised to host Rehike on ports 80 and 443, some programs (particularly on Windows) hijack these ports for their own bullshit and will prevent Apache from starting. However, using a proxy allows you to change the Apache ports and forward YouTube to a non-standard port. This will not work with this approach using hosts file, since it just manages name to IP address resolution.
+
+The simple solution is to stop using Skype, since it has no excuse to hijack :80 and :443 anyway.
+
+## Problems?
+
+I tried to write these instructions in the friendliest manner that came to me, however you can't always be perfect.
+
+Recheck your steps - you probably forgot something. Here are some examples of issues:
+
+### I get a "no connection" error on the YouTube layout
+
+!["Connect to the internet" error screen](https://github.com/Rehike/Rehike/assets/99076687/da39a6b4-a87e-4992-be03-4b89d2919820)
+
+**This is always YouTube's cache hiding another issue.** Because the Polymer loader document remains pretty much the same, they store it with a pretty long cache policy, so you don't download it a billion times whenever you visit YouTube from a bookmark or anything like that.
+
+**Press Ctrl+Shift+R or Ctrl+F5 to refresh the page without loading from cache.** This will reveal the true error.
+
+### YouTube loads for me, but I don't get Rehike
+
+This may be an alternate symptom of any of the mistakes you could make. Verify that Apache is running, that SSL is set up properly, that the definition is in hosts file, that the OS isn't caching DNS resolves, **and that the browser isn't loading from cache (Ctrl+Shift+R or Ctrl+F5)**.
+
+To refresh your DNS cache, run the following command:
+
+  - `ipconfig /flushdns` (Windows)
+  - `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` (macOS)
+  - Linux instructions are case-specific; look up instructions for your distribution and configuration.
+
+### I get a certificate error in my browser
+
+This is caused by an improper SSL configuration. Verify that the browser has the Rehike master certificate installed in your browser as an authority (it should be called "www.youtube.com" and be issued by "Taniko Yamamoto"), and that Apache is configured to use the corresponding SSL certificates.
+
+#### Notes on Firefox
+
+Sometimes, Firefox can have a level of security that is greater enforced than anything else.
+
+I have no idea what ungodly combination of configuration options there are that could cause Rehike to break on Firefox, but the most notable one is `security.cert_pinning.enforcement_level`. If you are having any difficulty at all, set this to 0 in about:config.
+
+I noticed that this is required for Waterfox. I am not sure if it will override the properties of certain autoconfig scripts, so you may need to modify the source code of those in the case that they are present.
+
+#### For other legacy browsers
+
+Legacy browsers had a feature called HTTP Public Key Pinning (HPKP). This is a technology that is no-longer used, and modern browsers usually do not have it because it was ironically very useful for holding hijacked sites hostage. If you ever visited YouTube before in your browser installation, you may have to do some additional work to get YouTube loaded.
+
+- [Clearing HPKP pins on legacy Chrome.](https://linux-audit.com/delete-a-hsts-key-pin-in-chrome/)
+- [Clearing HPKP pins on Firefox.](https://linux-audit.com/deleting-outdated-hpkp-key-pins-in-firefox/)
+
+### I get nothing - page completely fails to load
+
+The most likely cause of YouTube not responding at all, as if the website doesn't exist, is Apache not running. Try starting Apache and trying again.
+
+Sometimes it can be our fault. This is certainly the case if Rehike loads in other cases. If this is the case, then an infinite loop has occurred in our code and should be reported to us.
+
+### yt-dlp won't download anything from YouTube
+
+Pass the `--no-check-certificates` argument. This is because yt-dlp has its own certificate validation process that ignores the OS-wide one.
+
+You can enable this for every single time you use yt-dlp by adding this parameter into the config file. That is, create a file at the following location:
+
+- `%appdata%\yt-dlp\config.txt` (Windows)
+- `~/.yt-dlp/config` (Linux, macOS)
+
+and add the following contents to the file:
+
+```
+--no-check-certificates
+```
+
 # Alternate proxy methods
 
-Some users may have trouble with our recommended technique of using the hostsfile, so here are alternative methods of installation.
-
-Using Rehike on `127.0.0.1` is less than ideal. Video playback won't even work out without a browser extension to disable CORS!
-
-So the fix is to just get it onto `www.youtube.com`. This will let you play videos normally and do other cool things like log in.
-
-## Using Fiddler (Windows only)
-
-Fiddler is a proxy program that allows you to do just this. Unfortunately, it is .NET-based and therefore only works on Windows. Still, it is a good alternative method, and one that we used early on in development of Rehike.
-
-### [Download Fiddler](https://www.telerik.com/fiddler/fiddler-classic)
-
-The installer site has some really annoying design to it that makes Fiddler seem like a paid software, but fortunately it is free.
-
-Just enter some fake information like this on it and it will let you by no problem.
-
-![Fuck the Fiddler website. It doesn't ask you for any email verification, so you don't need to provide that authentically. Just lie about everything.](https://user-images.githubusercontent.com/99076687/196430172-a13c9008-40c8-4a64-a47f-a0dfac9350cb.png)
-
-Once you have Fiddler, install it like any other program.
-
-Then you'll get scared by seeing its UI. It is quite a mess, but Fiddler is actually fairly user-friendly for this type of software. So here are the steps you'll need to take to get everything working.
-
-**You can ignore that initial popup you'll get when opening the program, that talks only about getting it working with UWP programs.**
-
-You'll want to open the options panel first, and then enable SSL certificates within the program.
-
-![Open Tools -> Options in the Fiddler menubar](https://user-images.githubusercontent.com/99076687/196430144-1901b5f7-c8c7-460e-ab3d-de059b2a05ee.png)
-
-![In the "Options" window, under the "HTTPS" tab, check "Capture HTTPs CONNECTs" and "Decrypt HTTPS traffic" checkboxes.](https://user-images.githubusercontent.com/99076687/196430184-a1547357-7332-4cf5-8452-29615ed62ade.png)
-
-Once you're done with this step, you'll want to set up an AutoResponder rule. Set up the AutoResponder per the screenshot:
-
-![Under the "AutoResponder" tab on the right pane, click the checkboxes that say "Enable rules" and "Unmatched requests passthrough", and then click the "Add rule button".](https://user-images.githubusercontent.com/99076687/196430112-04958bdd-4a3b-4a41-a0c1-c2109a444246.png)
-
-In the Rule Editor, fill out the top and bottom fields with the following, respectively:
-
-```
-REGEX:^https://www.youtube.com/(.*)
-```
-```
-http://127.0.0.1/$1
-```
-
-Make sure to hit save!
-
-After this task is done, you can attempt visiting `www.youtube.com`. You should see the old YouTube layout appear, but if you don't, common problems are detailed below.
-
-### ⚠️ Problem notice!! ⚠️
-
-If you're seeing the *new layout*, then your browser's traffic is likely not running through Fiddler at all. Try restarting your browser completely, and if the issue persists, look up details on how to proxy traffic on that browser. **This issue can also be indicative of the following issue, especially on Firefox-based browsers.**
-
-If you see a screen like this one, mentioning a **security error** and not letting you through, then you will need to manually install an SSL certificate.
-
-![A notice thrown by the browser in lieu of the page warning about a possible security breach.](https://user-images.githubusercontent.com/99076687/196430210-7d504031-e5a6-4ba8-ad04-00a1e4483265.png)
-
-### About automatic certificate installation
-
-Fiddler attempts to automatically install the SSL certificates in order to hijack local resolution of YouTube's domain.
-
-For what we've observed, this seems to usually work fine for all mainline browsers: standard/ESR Firefox, and Google Chrome, specifically. It doesn't seem to be able to automatically install certificates for any other browser.
-
-### How to manually install certificates (fixing the security error)
-
-Firstly, you will need to open the Fiddler options (Tools -> Options) once again. Go back to the HTTPS tab and follow the instructions in the screenshot:
-
-![In the Fiddler HTTPS tab, open the "Actions" menu and click "Reset All Certificates", and then open it again and click "Export Root Certificate to Desktop".](https://user-images.githubusercontent.com/99076687/196430129-6b359659-f7f5-4bb6-ade1-2bf1535b4ced.png)
-
-For safe measure, it's recommended that you invalidate the previous certificates used by clicking "Reset All Certificates" first. Then you want to export the certificate to your desktop in order to install it in your browser.
-
-[Then, please read this section for more details. You'll need to in order to know how to install it into your browser, for example.](#ssl-certificate-installation)
-
-### Optimising Fiddler & more!
-
-When you first open Fiddler, it will use very little RAM (especially in comparison to similar programs, such as Charles). However, over time, it will grow in size to become *several gigabytes* as it will store every request it can pick up. **You probably don't want this.**
-
-The first mitigation is to limit the number of requests stored. This can be done with a simple dropdown switch in the Fiddler GUI:
-
-![The dropdown menu in the middle of the top row of the Fiddler GUI, labelled "Keep: <number> sessions".](https://user-images.githubusercontent.com/99076687/196430161-89a804ff-cba5-4a7b-b257-649ab2f40856.png)
-
-It's recommended to limit this to only 100 sessions, since you aren't using Fiddler for its intended development purposes.
-
-**And the extreme solution:** Change Fiddler's script to keep it at a minimum at all times! In the "FiddlerScript" tab on the right pane, search for the following function and add the mentioned code:
-```ts
-static function OnBeforeResponse(oSession: Session) {
-    if (m_Hide304s && oSession.responseCode == 304) {
-        oSession["ui-hide"] = "true";
-    }
-    
-    // Add this code to the end of the function:
-    try {
-        UI.actRemoveAllSessions();
-    }
-    catch (e) {}
-}
-```
-
-And finally, if you don't want the Fiddler icon to appear in your taskbar at all times, you don't have to have it there! Just press `CTRL + M` while Fiddler is focused and it will minimise to the system tray.
-
-## Using mitmproxy (Windows, Linux, and macOS)
-
-If you're using Linux or macOS, mitmproxy is the recommended alternative solution. It is based on Python, so you may need to additionally install that as a prerequisite.
-
-### [Installation instructions on their website](https://docs.mitmproxy.org/stable/overview-installation/)
-
-For Rehike-specific use, you want to set up a script like this. Copy/paste this and replace information if needed:
-
-```py
-import mitmproxy.http
-        
-class RehikeMitmproxyRedirecter:
-    def __init__(self):
-        print("Using Rehike Redirecter.")
-    
-    def request(self, flow: mitmproxy.http.HTTPFlow):
-        if "www.youtube.com" in flow.request.pretty_host:
-            flow.request.host = "127.0.0.1"
-            flow.request.port = 80
-            flow.request.scheme = "http"
-    
-addons = [ RehikeMitmproxyRedirecter() ]
-```
-
-At least from our testing on Windows, mitmproxy is known to cause issues with some WebSocket traffic, such as uploading images to Discord chats. In order to correct this, the following launch command must be used:
-
-```
-mitmproxy -s <your redirecter script>.py --no-http2 --tcp \!\(www.youtube.com\)
-```
+[See the dedicated page on this matter.](/Alternative-proxying-methods.md)

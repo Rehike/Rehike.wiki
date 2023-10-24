@@ -8,5 +8,6 @@ This is a document outlining which versions of Rehike support which versions of 
 | 0.2            | 7.4                 | No                  |
 | 0.5            | 7.4                 | From 0.5.714        |
 | 0.7            | 8.0                 | Yes                 |
+| 0.8.x          | 8.0                 | Yes                 |
 
 *Note: Versions 0.3, 0.4, and 0.6 were skipped and do not exist.*
