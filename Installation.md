@@ -319,4 +319,4 @@ and add the following contents to the file:
 
 # Alternate proxy methods
 
-[See the dedicated page on this matter.](/Alternative-proxying-methods.md)
+[See the dedicated page on this matter.](Alternative-proxying-methods.md)
