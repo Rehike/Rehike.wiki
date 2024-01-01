@@ -38,7 +38,7 @@ In addition to the current development resources, here are some community resour
 - PHP 8.0 or greater
     - **For the layman, [XAMPP](https://www.apachefriends.org/index.html) is the preferred easy solution for Windows environments.**
         - [*Jump to the installation instructions*](#installing-xampp)
-    - If you're using Linux, the default PHP distribution in your package manager may not come with all of the required extensions. Currently, we are aware that the [DOMDocument extension](https://www.php.net/manual/en/dom.setup.php) is not installed by default.
+    - If you're using Linux, the default PHP distribution in your package manager may not come with all of the required extensions.
 - A method to proxy Rehike to `www.youtube.com`.
     - The recommended method is to use the operating system's hosts file. This does not have external prerequisites other the the certificate files, and is detailed under here.
     - [If you have difficulties with that, some alternative methods are detailed here](#alternate-proxy-methods)
