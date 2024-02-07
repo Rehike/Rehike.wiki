@@ -24,3 +24,16 @@ Good question. Technically? We probably *could* do it. But we're not going to. H
 - Actions are protected through attestation using Google's botguard, which is the same technology that powers the backend of reCAPTCHA. This security mechanism makes it extremely difficult to forge a request to the Creator Studio API, which unfortunately, we need to be able to do in order to implement a custom frontend.
 - There already exists [an official Creator Studio frontend](//studio.youtube.com) that is separate from Rehike. So use is not impaired by having Rehike installed.
 - Rehike's userbase will remain small and Creator Studio is used much less than other parts of YouTube. As such, it will be harder to ensure stability, and limited reward for implementing it.
+
+# **Why is Rehike so slow?**
+
+There's a few things in Rehike that are a massive slowdown if PHP is interpeting the scripts at each run. You can speed it up by doing the following in your php.ini:
+
+- Uncomment the following lines: 
+    - zend_extension opcache
+    - opcache.enable=1
+- Add the following lines to the ``[opcache]`` section:
+    - opcache.jit_buffer_size=256M
+    - opcache.jit=1252
+
+You may adjust the JIT buffer size to your memory needs, but changing the jit flags is strongly discouraged as doing so can make PHP crash your web server when attempting to respond to Rehike requests.
