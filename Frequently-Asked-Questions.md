@@ -36,4 +36,4 @@ There's a few things in Rehike that are a massive slowdown if PHP is interpeting
     - opcache.jit_buffer_size=256M
     - opcache.jit=1252
 
-You may adjust the JIT buffer size to your memory needs, but changing the jit flags is strongly discouraged as doing so can make PHP crash your web server when attempting to respond to Rehike requests.
+You may adjust the JIT buffer size to your memory needs, but changing the ``opcache.jit`` flags is strongly discouraged as doing so can make PHP crash your web server when attempting to respond to Rehike requests.
