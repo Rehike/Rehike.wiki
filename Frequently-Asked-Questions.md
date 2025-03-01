@@ -9,7 +9,7 @@ Ditto, Hitchhiker itself was incapable of this. Eventually, Rehike will rewrite 
 # **Why is the player so big? Can it be reverted?**
 
 YouTube has made some changes to the player which have had their experiment flags removed.
-If you wish to revert the player back to a smaller design, [check out this userstyle by the project's authors!](https://github.com/YukisCoffee/yt-player-classicifier)
+If you wish to revert the player back to a smaller design, [check out this userstyle by the project's authors!](https://github.com/Rehike/yt-player-classicifier)
 
 Currently, support for older player revisions is not in consideration. It is very much possible, however to support it would require reworking our entire player architecture.
 
