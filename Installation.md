@@ -15,7 +15,6 @@ In addition to the current development resources, here are some community resour
 ## Alternative tutorials
 
 - [macOS-focused installation instructions](https://gist.github.com/carsuki/cc2f460529143f01f18beec6d908d6c8) by carsuki.
-- [XAMPP-less tutorial for Linux](https://gist.github.com/alexthe-canadian/009f7340bebc00bd06a0081a2434c359) by alexthe-canadian.
 
 ## Text tutorials in other languages
 
